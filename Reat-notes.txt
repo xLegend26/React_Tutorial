@@ -19,6 +19,9 @@ This is because class is a reserved keyword
 On runtime it gets converted into HTML and changes className into just class. 
 
 
+In JSX, templates, are able to output dynamic values or variables inside. 
+
+
 
 
 
