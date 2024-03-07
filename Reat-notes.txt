@@ -8,7 +8,6 @@ JSX has a syntax almost identical to HTML. It allows us to easily create these H
 
 In the background a transpiler called babble translates it into HTML.
 
-
 One big difference is the way we add classes to elements 
 
 In JSX it is camelCase. 
@@ -22,7 +21,16 @@ On runtime it gets converted into HTML and changes className into just class.
 In JSX, templates, are able to output dynamic values or variables inside. 
 
 
+App.js is known as the root component of the application, meaning it's the first component that gets rendered to the DOM.
 
+In react application out components are strucutred in a way to make a component tree. The root component sits at the top of the tree.
+
+If we make other component (ex:navbar, BlogDetails, Sidebar,) we would nest them inside the root component (App.js).
+
+If we make further components they can be nested in another component like Sidebar (Categories, Tags)
+
+
+To make a new component the first thing you need to do is make a new file in the src folder called navbar.js
 
 
 

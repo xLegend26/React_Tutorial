@@ -1,4 +1,7 @@
 import './App.css';
+import Navbar from './navbar';
+import Home from './Home'
+
 
 function App() {
   const title = 'Welcome to the new blog';
@@ -14,22 +17,12 @@ function App() {
   //If we wanted to output this value into the template all we have to do is use '{}' and the variable name. When using '{}' React knows we want to output a dynamic output or variable
   //The only two data types that wont output as a dynamic variable are: booleans and objects
 
+  // "<Navbar/> is a nested "
   return (
     <div className="App">
+      <Navbar/>
       <div className='content'>
-        <h1>{title}</h1>
-        <p>Liked {likes} times.</p>
-
-        {/*<p>{person}</p>*/}
-
-        <p>{10}</p>
-        <p>{"Hello, ninjas"}</p>
-        <p>{[1,2,3,4,5]}</p>
-        <p>{Math.random()* 10 }</p>
-
-        {/*<a href = "https://www.google.com">Google Site</a>*/} 
-        <a href = {link} >Google Site</a>
-        {/*in JSX the 'a' element's attribute "google.com" could be written as a dynamic value*/}
+        <Home/>        
       </div>
     </div>
   );
@@ -42,3 +35,4 @@ export default App;
 
 //Another thing we can do with JSX is use the dynamic values as attribute values in element tags!
 
+// "./" refers to the current directory (folder)
