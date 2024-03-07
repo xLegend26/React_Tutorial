@@ -13,5 +13,7 @@ function App() {
 export default App; 
 
 //At the end we always export our component function. This is so we can use it in other files.
+//A component in a nutshell is a function. We must always return something inside that function. Which is usually a JSX template.
+
 
 
