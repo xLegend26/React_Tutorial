@@ -1,46 +1,40 @@
-//In order to use this useState hook we have to import it.
+//Ultimately we are trying to build a mini-blog application so ideally we're going to have a list of blogs to output in the template. 
 import { useState } from 'react'
 
 
 const Home = () => {
-    //let name = "mario";
-    //we want to store this in some kind of value because atm we are not storing it just envoking the funtion.
-    //We use const [] to grab two values that this hook returns to us. 
-    const [name,setName] =  useState('mario');
+    //create some state. An array is needed so we can destructure the two values. The inital value of this state is an array of blogs.
 
-    const [age,setAge] = useState(25);
-
-    //The name itself changes. Seen in the console. It just doesn't update in the template. It doesn't render because the variable we created 'name' is non-reactive. Meaning react doesnt watch it for changes or react to it changing.
-    //In order to make it work we have to make the value reactive. So when it changes React detects that and rerenders the template where we output that value. To do this we use a Hook and that hooks is called useSate.
-    //Hook in react is a special type of function that does a certain job. You can tell a hook by its name because it start with the work use. So the useState hook gives us a way to make a reactive value and provides us a way to change that value whenever we want.    
-    const handleClick = () => {
-       setName('luigi');
-       setAge(30);
-    }
-
+    const [blogs, setBlogs] = useState([
+        {title: 'My new website', body:'lorem ipsum...', author: 'mario', id:1},
+        {title: 'Welcome party', body:'lorem ipsum...', author: 'yoshi', id:2},
+        {title: 'Web dev top tips', body:'lorem ipsum...', author: 'luigi', id:3},
+    ]); 
 
     return ( 
         <div className = 'home'>
-            <h2>HomePage</h2>
-            <p>{ name } is {age} years old</p>
-            <button onClick={handleClick}>Click me</button>
+            {
+                blogs.map((blog) =>(
+                    <div className='blog-preview' key={blog.id}>
+                        <h1>{ blog.title }</h1>
+                        <p>Written by: {blog.author}</p>
+
+                    </div>
+                ))
+            }
         </div>
      );
 }
  
 export default Home;
 
-//we do not envoke the function "handleClick()" instead we just want to reference it using just "handleClick"
+//We have to figure out a way to iterate through this array using somekind of JS in the template and out a bit of template for each one. So then it doesnt matter how many entries are in the array.
+//The way we do this is using the map method in JS. Math method cycles through an array and can do something with each item in the array. What we want to do is return a bit if template for each item as we 
+//itterate through each item.
 
-//If we wanted to pass a paramerter to handleClick we could use () but it will launch the function. So instead we have to wrap the parameter into an annonymous function.
-//EX:
-//  button onClick={() => {
-//      handleClickAgain('mario')
-//  }}>Click me again!</button>
-//
-// We are not invoking the function right here we're just referencing it. So if we wanted to invoke the handleClickAgain(prop). It will not be envoked straight away because it is being wrapped by an anon function
-// which isn't firing to begin with. So only now when we click the button it fires the function which invoke the other one which oupur the name.
-//
-//The even can also be written like this. All in one line.
-//  button onClick={() => { handleClickAgain('mario')}>Click me again!</button>
-//
+//Inside the template we can output or write JS inside '{}'.
+
+//blogs.map(()=>) - This fires a callback funciton for each item, whereby each time around we want to return a bit of JSX template. And that is going inside '()'
+
+//When we output a list using the map method each root element in the template that we return MUST have a key property.
+//This key prop is something React uses to keep track of each item in the DOM as it outputs it. 
