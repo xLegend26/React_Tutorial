@@ -1,4 +1,4 @@
-import './App.css';
+//The styles in App.js if inputted into a component it will style the component and anything else that is being displayed on the page. So it doesn't really scope the style to a single component. 
 import Navbar from './navbar';
 import Home from './Home'
 
