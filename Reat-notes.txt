@@ -1,0 +1,39 @@
+
+By defalult React app start with the App component being rendered into the DOM.
+
+By default the root component componennent is App.js.
+Which returns somthing that looks like HTML code but is actualy JSX.
+
+JSX has a syntax almost identical to HTML. It allows us to easily create these HTML style templates and components.
+
+In the background a transpiler called babble translates it into HTML.
+
+
+One big difference is the way we add classes to elements 
+
+In JSX it is camelCase. 
+Ex: <div className = "somthing"></div>
+
+This is because class is a reserved keyword
+
+On runtime it gets converted into HTML and changes className into just class. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

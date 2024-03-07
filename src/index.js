@@ -4,6 +4,8 @@ import './index.css';
 import App from './App';
 
 
+//The App component is being rendered into the DOM by using the ReactDOM libray 
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   // React.StrictMode- React does addition check during devopment and gives warning to the console if there are any to report. 
