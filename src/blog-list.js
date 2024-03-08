@@ -24,7 +24,7 @@ const BlogList = ({blogs, title}) => {
 export default BlogList;
 
 
-//blogsis not defined- is telling us that in the blog-list component we're trying to map throught the array of blogs. We using data but the component doesnt know what blogs is. WE can't just  use any data in another component where its defined because it cant reach it. 
+//blogs is not defined- is telling us that in the blog-list component we're trying to map throught the array of blogs. We using data but the component doesnt know what blogs is. WE can't just  use any data in another component where its defined because it cant reach it. 
 //There are a couple of different way to handle this, you can either move the data in this case 'blog' form the home component  to the blog-list component.
 //Another way to handle a case like this is to use props, whereby we pass this data from this home component into the BlogList component.
 //Props are useful for three reasons:
