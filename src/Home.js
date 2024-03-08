@@ -12,10 +12,15 @@ const Home = () => {
         {title: 'Web dev top tips', body:'lorem ipsum...', author: 'mario', id:3},
     ]); 
 
+    const handleDelete = (id) => {
+        const newBlog = blogs.filter(blog => blog.id !== id);
+        setBlogs(newBlog);
+
+    }
+
     return ( 
         <div className = 'home'>
-           <BlogList blogs= {blogs} title = "All Blogs!"></BlogList>
-           <BlogList blogs= {blogs.filter((blog) => blog.author === 'mario')} title = "Mario's Blogs"></BlogList>
+           <BlogList blogs= {blogs} title = "All Blogs!" handleDelete = {handleDelete}/>
         </div>
      );
 }
@@ -23,7 +28,14 @@ const Home = () => {
 export default Home;
 
 
-//to only show mario's blogs you can use the filter() method
 
-//The filter method fires a callback function for each item in the array. If we return true it keeps it in the array, else it filters it out of the array. It returns a new array with only the items
-//that we don't filter oout of it included. Were passing that data in as a prop.
+//We don not want to direct edit the blogs prop
+//Instead we need to use handleDelete() in the home component to update the state. 
+
+//Having the handleDelete defined in the home component allows us to pass it through as a prop.
+
+//newBlogs will store the filtered array temporarily. 
+
+// '===' is equivalent to '==' and '!==' is equivalent to not equal
+
+//const newBlog = blogs.filter(blog => blog.id !== id) : this function will return a newlist of blogs. It does this by checking if the blocg matches the id if it doesnt it's added to the newBlog. If it does it is removed.
