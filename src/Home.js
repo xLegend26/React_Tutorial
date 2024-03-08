@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import BlogList from './blog-list';
 
@@ -18,6 +18,11 @@ const Home = () => {
 
     }
 
+    useEffect(() => {
+        console.log("use effect ran");
+        console.log(blogs)
+    });
+    
     return ( 
         <div className = 'home'>
            <BlogList blogs= {blogs} title = "All Blogs!" handleDelete = {handleDelete}/>
@@ -29,13 +34,8 @@ export default Home;
 
 
 
-//We don not want to direct edit the blogs prop
-//Instead we need to use handleDelete() in the home component to update the state. 
+//The useEffect hook is a way to run code on every render. That can be useful for many different reasons
 
-//Having the handleDelete defined in the home component allows us to pass it through as a prop.
+//We pass as an argument, a function to the useEffect functions. 
+//This is the function that is going to run after each rerender.
 
-//newBlogs will store the filtered array temporarily. 
-
-// '===' is equivalent to '==' and '!==' is equivalent to not equal
-
-//const newBlog = blogs.filter(blog => blog.id !== id) : this function will return a newlist of blogs. It does this by checking if the blocg matches the id if it doesnt it's added to the newBlog. If it does it is removed.
