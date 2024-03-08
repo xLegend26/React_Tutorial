@@ -1,7 +1,9 @@
 //Ultimately we are trying to build a mini-blog application so ideally we're going to have a list of blogs to output in the template. 
 import { useState } from 'react'
 
+import BlogList from './blog-list';
 
+//Homeis parent component
 const Home = () => {
     //create some state. An array is needed so we can destructure the two values. The inital value of this state is an array of blogs.
 
@@ -13,28 +15,22 @@ const Home = () => {
 
     return ( 
         <div className = 'home'>
-            {
-                blogs.map((blog) =>(
-                    <div className='blog-preview' key={blog.id}>
-                        <h1>{ blog.title }</h1>
-                        <p>Written by: {blog.author}</p>
-
-                    </div>
-                ))
-            }
+           <BlogList blogs= {blogs} title = "All Blogs!"></BlogList>
         </div>
      );
 }
- 
+ //BlogList is a child component of Home.
 export default Home;
 
-//We have to figure out a way to iterate through this array using somekind of JS in the template and out a bit of template for each one. So then it doesnt matter how many entries are in the array.
-//The way we do this is using the map method in JS. Math method cycles through an array and can do something with each item in the array. What we want to do is return a bit if template for each item as we 
-//itterate through each item.
+//On a real blog website you might have the list of blogs in various places on your website. (EX:Home, Search, Category pages)
 
-//Inside the template we can output or write JS inside '{}'.
+//All these pages will use the same logic essentially where your iterating through the array of blogs.
 
-//blogs.map(()=>) - This fires a callback funciton for each item, whereby each time around we want to return a bit of JSX template. And that is going inside '()'
+//Blog list would be a component that would be used over and over again. We're going to create a 'blog-list' component and this can be reusable. We're going to see later on how to pass IN DIFFERENT data. 
+//We will do this in the form of props. 
 
-//When we output a list using the map method each root element in the template that we return MUST have a key property.
-//This key prop is something React uses to keep track of each item in the DOM as it outputs it. 
+
+//Props are a way to pass data from one component,A parent component to a child component. 
+
+//The way we use this is by: <BlogList blogs= {blogs}></BlogList>. <BlogList> is using a property blogs which is using a dynamic value which is refering to blog array.
+//blogs= {blogs} is a prop
