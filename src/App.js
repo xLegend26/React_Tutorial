@@ -39,15 +39,6 @@ function App() {
 
 export default App; 
 
-//Importing the router we need to surround our entire application within the router component. This means we can use the router within the entire application, all components that are nested within the App component
-//have access to the Router.
-
-//The next step is to decide where we want our page content to go when we go to different pages. In our case we want it to go in the div with the class of 'content'
-
-//This Switch component makes sure that only one route shows at any one time.
-
-//All of our routes go inside this switch component. What we do is create a route for each page we have using this route component we imported. For now we onny have one page bu late iteration will have more. 
-
-//by default just having path does not filter '/' from the path. We dont want to go to the home component if we go to /create.
-
-// Exact basically says, "I dont want you to match this if it's included in the route. I only want you to match this if  this is exactly the route all we do is add the exact prop"
+//When we click on the links to the different routes it's still currently sending a fresh request to the server for a new page. We get the same HTML page the same time
+//and then react is injecting the correct content, but we did say that react router can intercept those requests and just handle the content changes in the broswser instead.
+//But to do it we need to use a special link tag.

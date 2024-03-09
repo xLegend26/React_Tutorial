@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import BlogList from './blog-list';
 import useFetch from './useFetch';
 

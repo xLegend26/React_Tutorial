@@ -1,3 +1,4 @@
+import { cleanup } from "@testing-library/react";
 import { useState,useEffect } from "react";
 
 
@@ -12,26 +13,41 @@ const useFetch = (url) => {
     
 
 useEffect(() => {  
-   
-    fetch(url)
+
+    const abortConst = new AbortController();
+    //with this AbortController we can associate it with a specific fetch request. And then once we associated it with a fetch, we can use that AC to stop the fetch.
+
+//The way we associate it with a fetch is by adding a second argument to fetch. Now we are associate that abort controller with this fetch. We can use this now to stop this fetch
+    setTimeout(() => {
+            fetch(url,{signal:abortConst.signal})
             .then(res => {
         console.log(res)
-        if (!res.ok){
-            throw Error('Could not fetch the data for that resource.')
-        }
-        return res.json();
+            if (!res.ok){
+                throw Error('Could not fetch the data for that resource.')
+            }
+            return res.json();
+            })
+            .then((data) => {
+                setData(data);
+                setLoading(false);
+                setError(null)
+            })
+            .catch((err) => {
+
+                if(err === 'AbortError'){
+                    console.log('fetch aborted');
+                }
+                else {
+                    setLoading(false);
+                    setError(err.message);
+                }
+
         })
-        .then((data) => {
-            setData(data);
-            setLoading(false);
-            setError(null)
-        })
-        .catch((err) => {
-            setLoading(false);
-            setError(err.message);
-        })
-    }, [url]);
-   
+    },1000 );
+
+    return () => abortConst.abort();
+
+   },[url])
     return {data,isLoading,error}
 
 }
@@ -39,17 +55,8 @@ useEffect(() => {
 
 export default useFetch;
 
-//When we call somekind of hook it returns som values (ex:state data, state error)
+//We want to run a cleanup function when the component that uses this hook (useFetch) and the useEffect unmounts.
 
-//At the buttom of the useFetch function we are going to return some valuess
+//We want to stop the point where the cleanup fucntion launches, we want to stop the fetch that is going on in the background so that we dont try to update the state
 
-//We are going to return an object with three values inside the object. The return value can be anything you want, an array, string, boolean, in our case it is an object with three properties. (data, isLoading, and error).
-//Because when we use this useFetch inside another file inthe future we want to be able to grab those properties from the hook 
-
-// '  fetch('http://localhost:8000/blogs')' - For the endpoint or URL it should be passed in rather than be hard coded. 
-
-//The solution to this is to pass in url as a parameter of the fetch function. "fetch(url)" and that will be what we fetch. This will be the endpoint and we need to pass it into useFetch whenever we call it in the future.
-
-// This also means we need to add the url  as a dependency to useEffect. This means that whenever the url changes it's going to rerun this function to get the data for that endpoint. 
-
-//custom hooks in react need to start with the word 'use', otherwise it wont work. (ex: useInsert))
+//For this we use an abort controller. 
