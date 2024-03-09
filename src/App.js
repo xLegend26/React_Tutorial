@@ -1,6 +1,7 @@
 import Navbar from './navbar';
 import Home from './Home'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import Create from './Create';
 
 
 function App() {
@@ -18,14 +19,15 @@ function App() {
   return (
     <Router>
       <div className="App">
-        {/* The navbar will always show because it is not inside the switch statement */}
+       
           <Navbar/>
         <div className='content'>
           <Switch>
-            {/* The path is basically the route. So for the homepage it would be '/'. If we were doing an about page it would be '/about', a contact page '/contact' */}
-            <Route path = "/">
-              {/* What were saying here is show the home component right here inside the 'content div when we visit just '/'.  */}
+            <Route exact path = "/">
                 <Home/>
+            </Route>
+            <Route path = "/create">
+                <Create/>
             </Route>
           </Switch>     
         </div>
@@ -45,3 +47,7 @@ export default App;
 //This Switch component makes sure that only one route shows at any one time.
 
 //All of our routes go inside this switch component. What we do is create a route for each page we have using this route component we imported. For now we onny have one page bu late iteration will have more. 
+
+//by default just having path does not filter '/' from the path. We dont want to go to the home component if we go to /create.
+
+// Exact basically says, "I dont want you to match this if it's included in the route. I only want you to match this if  this is exactly the route all we do is add the exact prop"
