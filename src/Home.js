@@ -10,7 +10,8 @@ const Home = () => {
     
     // This is a new piece of state.
 
-    const [name, setName] = useState('Mario');
+    const [isLoading, setLoading] = useState(true);
+    
 
     const handleDelete = (id) => {
         const newBlog = blogs.filter(blog => blog.id !== id);
@@ -19,19 +20,23 @@ const Home = () => {
     }
 
     useEffect(() => {
-        fetch('http://localhost:8000/blogs')
-        .then(res => {
-           return res.json();
-        })
-        .then((data) => {
-            console.log(data);
-            setBlogs(data);
-        })
+        setTimeout(() =>{
+            fetch('http://localhost:8000/blogs')
+            .then(res => {
+               return res.json();
+            })
+            .then((data) => {
+                console.log(data);
+                setBlogs(data);
+                setLoading(false);
+            })
+        },1000)
     }, []);
     
     return ( 
         <div className = 'home'>
-          {
+          {isLoading && <div>Loading...</div>}
+          { 
            blogs && <BlogList blogs= {blogs} title = "All Blogs!"/>
           } 
         </div>
@@ -85,3 +90,6 @@ useEffect(() => {
 
     The thing on the right is only going to ouput if the thing on the left is true. 
 */} 
+
+
+//In a real world application do not use setTimeout() because you would just be making your user wait longer. 
