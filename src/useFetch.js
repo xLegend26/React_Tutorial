@@ -11,27 +11,25 @@ const useFetch = (url) => {
     const [error, setError] = useState(null)
     
 
-useEffect(() => {
-        setTimeout(() =>{
-            fetch(url)
-                .then(res => {
-                console.log(res)
-                if (!res.ok){
-                    throw Error('Could not fetch the data for that resource.')
-                }
-                return res.json();
-                })
-                .then((data) => {
-                    console.log(data);
-                    setData(data);
-                    setLoading(false);
-                    setError(null)
-                })
-                .catch((err) => {
-                    setLoading(false);
-                    setError(err.message);
-                })
-        },1000)
+useEffect(() => {  
+   
+    fetch(url)
+            .then(res => {
+        console.log(res)
+        if (!res.ok){
+            throw Error('Could not fetch the data for that resource.')
+        }
+        return res.json();
+        })
+        .then((data) => {
+            setData(data);
+            setLoading(false);
+            setError(null)
+        })
+        .catch((err) => {
+            setLoading(false);
+            setError(err.message);
+        })
     }, [url]);
    
     return {data,isLoading,error}
