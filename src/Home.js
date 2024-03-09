@@ -6,11 +6,7 @@ import BlogList from './blog-list';
 const Home = () => {
     
 
-    const [blogs, setBlogs] = useState([
-        {title: 'My new website', body:'lorem ipsum...', author: 'mario', id:1},
-        {title: 'Welcome party', body:'lorem ipsum...', author: 'yoshi', id:2},
-        {title: 'Web dev top tips', body:'lorem ipsum...', author: 'mario', id:3},
-    ]); 
+    const [blogs, setBlogs] = useState(null); 
     
     // This is a new piece of state.
 
@@ -23,15 +19,21 @@ const Home = () => {
     }
 
     useEffect(() => {
-        console.log("use effect ran");
-        console.log(name)
-    }, [name]);
+        fetch('http://localhost:8000/blogs')
+        .then(res => {
+           return res.json();
+        })
+        .then((data) => {
+            console.log(data);
+            setBlogs(data);
+        })
+    }, []);
     
     return ( 
         <div className = 'home'>
-           <BlogList blogs= {blogs} title = "All Blogs!" handleDelete = {handleDelete}/>
-           <button onClick={() => setName('Luigi')}>Change name</button>
-           <p>{ name }</p>
+          {
+           blogs && <BlogList blogs= {blogs} title = "All Blogs!"/>
+          } 
         </div>
      );
 }
@@ -40,33 +42,46 @@ export default Home;
 
 
 
-//The useEffect hook is a way to run code on every render. That can be useful for many different reasons
+//The fetch request returns a promise and so we can add on a then method. 
 
-//We pass as an argument, a function to the useEffect functions. 
-//This is the function that is going to run after each rerender.
+//.then method needs a 'res' or response object. This res object isnt actually the data, its just a response object. In order to get the data we have to do something with that response obj.
 
-//One thing to be careful of is changing the state inside useEffect, because you could end up in a continuous loop of renders. 
+// This is when we use the fetch api. 
+
+//"res.json();", this passes the json into a java script object for us. We then need to return the value.
+
+// So to retrieve data it might seem complicated but its just two steps
+//
+// 1. Get the response object, use the json method on that 
+// 2. Then add another .then() method whereby we get the data. 
+//
+
+{/*
+
+We are using the setBlogs function on initial render. Where setBlogs is being passed in the data from the json file. We are taking that array of object and updating the blog state with that array.
+
+useEffect(() => {
+        fetch('http://localhost:8000/blogs')
+        .then(res => {
+           return res.json();
+        })
+        .then((data) => {
+            console.log(data);
+            setBlogs(data);
+        })
+    }, []);
+
+*/}
 
 
-//useEffect will fire a function after each render. That would happen once initially when to component first loads. But then after everytime the state changes and we rerender the template it will fire the funtion. 
+{/*
+    blogs && <BlogList blogs= {blogs} title = "All Blogs!" handleDelete = {handleDelete}/>
 
-//But you don't always want to run a function after every render. Maybe only certain renders, to do this we use a dependency array.
+    This line of code fixes the error where the app is refrencing null on initial render.
 
-//A dependency array can be used in an effect hook as second argument. 
+    This line of code represents a bit of conditional templating. In react logical '&&' evaluates the left first, if it is false then it never even bothers with the right. 
 
-//useEffect(() => {
-//    console.log("use effect ran");
-//    console.log(blogs)
-//}, []);
+    So since blogs initially is null it will read as false. It doesn't bother with the right bit of code. 
 
-
-//An empty dependency array  is make sure that the hook only runs the function after the first initial render. There after if the state changes it wont run again. 
-
-
-//useEffect(() => {
-//    console.log("use effect ran");
-//    console.log(blogs)
-//}, [name]);
-
-//If we wanted to run the funtion whenever a certain value changes. In our case this is 'name' hook piece. So the name becomes a dependency that we add into the dependency array. 
-//Now useEffect is going to watch the 'name' value and if it changes it will run the function.   
+    The thing on the right is only going to ouput if the thing on the left is true. 
+*/} 
