@@ -11,6 +11,8 @@ const Home = () => {
     // This is a new piece of state.
 
     const [isLoading, setLoading] = useState(true);
+
+    const [error, setError] = useState(null)
     
 
     const handleDelete = (id) => {
@@ -33,15 +35,20 @@ const Home = () => {
                     console.log(data);
                     setBlogs(data);
                     setLoading(false);
+                    setError(null)
                 })
                 .catch((err) => {
-                    console.log(err.message)
+                    setLoading(false);
+                    setError(err.message);
                 })
         },1000)
     }, []);
     
     return ( 
         <div className = 'home'>
+
+        {error && <div>{error}</div>}
+
           {isLoading && <div>Loading...</div>}
           { 
            blogs && <BlogList blogs= {blogs} title = "All Blogs!"/>
