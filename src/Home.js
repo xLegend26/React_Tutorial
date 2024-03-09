@@ -22,14 +22,21 @@ const Home = () => {
     useEffect(() => {
         setTimeout(() =>{
             fetch('http://localhost:8000/blogs')
-            .then(res => {
-               return res.json();
-            })
-            .then((data) => {
-                console.log(data);
-                setBlogs(data);
-                setLoading(false);
-            })
+                .then(res => {
+                console.log(res)
+                if (!res.ok){
+                    throw Error('Could not fetch the data for that resource.')
+                }
+                return res.json();
+                })
+                .then((data) => {
+                    console.log(data);
+                    setBlogs(data);
+                    setLoading(false);
+                })
+                .catch((err) => {
+                    console.log(err.message)
+                })
         },1000)
     }, []);
     
@@ -53,43 +60,28 @@ export default Home;
 
 // This is when we use the fetch api. 
 
-//"res.json();", this passes the json into a java script object for us. We then need to return the value.
-
-// So to retrieve data it might seem complicated but its just two steps
-//
-// 1. Get the response object, use the json method on that 
-// 2. Then add another .then() method whereby we get the data. 
-//
-
 {/*
-
-We are using the setBlogs function on initial render. Where setBlogs is being passed in the data from the json file. We are taking that array of object and updating the blog state with that array.
-
-useEffect(() => {
-        fetch('http://localhost:8000/blogs')
-        .then(res => {
-           return res.json();
-        })
-        .then((data) => {
-            console.log(data);
-            setBlogs(data);
-        })
+ fetch('http://localhost:8000/blogs')
+                .then(res => {
+                return res.json();
+                })
+                .then((data) => {
+                    console.log(data);
+                    setBlogs(data);
+                    setLoading(false);
+                })
+                .catch((e) => {
+                    
+                })
+                },1000)
     }, []);
-
 */}
 
+//The catch block catches any kind of network error and it will fire a function. we put the error inside the function as a parameter.
 
 {/*
-    blogs && <BlogList blogs= {blogs} title = "All Blogs!" handleDelete = {handleDelete}/>
+    if (!es.ok){
 
-    This line of code fixes the error where the app is refrencing null on initial render.
-
-    This line of code represents a bit of conditional templating. In react logical '&&' evaluates the left first, if it is false then it never even bothers with the right. 
-
-    So since blogs initially is null it will read as false. It doesn't bother with the right bit of code. 
-
-    The thing on the right is only going to ouput if the thing on the left is true. 
-*/} 
-
-
-//In a real world application do not use setTimeout() because you would just be making your user wait longer. 
+    !something check is something is NOT whatever it is.
+                }
+*/}
