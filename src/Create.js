@@ -8,10 +8,23 @@ const Create = () => {
     const [body,setBody] = useState('');
     const [author,setAuthor] = useState('mario')
 
+
+    const handleSubmit = (e) => {
+
+        //First thing we need to do in this function is to prevent the default action (by default buttons will refresh the page)
+        e.preventDefault();
+
+        //Next up we need to create a blog object. (title,body, and author);
+
+        const blog = {title,body,author}
+
+        console.log(blog);
+    }
+
     return (
         <div className="create">
             <h2>Add new Blog</h2>
-            <form>
+            <form onSubmit={handleSubmit}>
                 <label>Blog Title:</label>
                 <input 
                 type="text"
@@ -33,11 +46,9 @@ const Create = () => {
                     <option value= 'mario'>Mario</option>
                     <option value= 'Luigi'>Luigi</option>
                 </select>
+                <button>Add Blog</button>
             </form>
-            <button>Add Blog</button>
-           <p>{title}</p>
-           <p>{body}</p>
-           <p>{author}</p>
+         
         </div>
       );
 }
