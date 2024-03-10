@@ -35,6 +35,8 @@ export default BlogList;
 
 
 
+
+
 //{()=>} This is an anonymous function
 
 //We wrap the custom function in an anonymous function so that we can pass an argument in to our custom function.
