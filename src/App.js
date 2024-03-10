@@ -2,6 +2,7 @@ import Navbar from './navbar';
 import Home from './Home'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import Create from './Create';
+import BlogDetails from './BlogDetails';
 
 
 function App() {
@@ -28,6 +29,10 @@ function App() {
             </Route>
             <Route path = "/create">
                 <Create/>
+            </Route>
+            {/* To make a route parameter, a changeable part, because it can't be hardcoded an id. Because the id is going to change. For this we use  a "/(something)/:(soemthing)" */}
+            <Route path = "/blogs/:id">
+                <BlogDetails></BlogDetails>
             </Route>
           </Switch>     
         </div>

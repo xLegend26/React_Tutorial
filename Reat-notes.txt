@@ -64,6 +64,15 @@ setFunction the second value in the array to update it. And that triggers a rere
 
 
 
+React-Route:
 
+Sometimes we need to pass dynamics values as part of a route. A route where a certain part of it is changable. But regardless of what what that changablepart is it still 
+renders the same page or component. 
 
+An example of this is a blog detials page. So the route the route may look something like this: /blog/123
 
+Where '123' is the id of the blog we want to see. Now this would maybe render a blog details component and show the blog with the id 123. This id can easily be something else (456,123,263)
+
+So this changable part of the route is known as a route parameter its known as a variable inside a route. 
+
+In our react app we need to be able to access those route parameter from our componennent so that in our componennent we can use these ids for example to then fetch data for that particular blog.
