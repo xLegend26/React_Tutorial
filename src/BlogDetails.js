@@ -1,5 +1,5 @@
 import useFetch from "./useFetch";
-import { useParams } from "react-router-dom"
+import { useParams } from "react-router-dom";
 
 
 const BlogDetails = () => {
@@ -9,7 +9,7 @@ const BlogDetails = () => {
     //What this does is let us grab parameters or route params from the route. All we need to do is destruture which ever route params we want. 
     // destructure {something}
     const {id} = useParams();
-    const {data:blog,error,isLoading} = useFetch('http://localhost:8000/blogs/' + id)
+    const {data:blog,error,isLoading} = useFetch('http://localhost:8000/blogs/' + id);
 
     //What we can do is use the id to fetch the blog with the matching id. for now we are outputting to the template. 
     //We have this available for us to do a fetch request for that blog. 

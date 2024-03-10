@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import BlogList from './blog-list';
 import useFetch from './useFetch';
 
@@ -26,6 +27,4 @@ export default Home;
 
 //In most website you create it will have multiple pages, the way we do this is by using the react router. 
 
-
-//On the home page we want to add links to the blog-containers.
-
+//
