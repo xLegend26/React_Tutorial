@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useHistory } from "react-router-dom";
 
 const Create = () => {
 
@@ -8,7 +9,9 @@ const Create = () => {
     const [body,setBody] = useState('');
     const [author,setAuthor] = useState('mario');
     const [isLoading,setIsLoading] = useState(false);
+    const history = useHistory();
 
+    //Here we now have a history object which has several methods we can use to either go back through history or go fowards to history. But mainly redirect our user.
 
     const handleSubmit = (e) => {
 
@@ -27,20 +30,13 @@ const Create = () => {
         }).then(() => {
             console.log('New Blog added!');
             setIsLoading(false);
+            {/* history.go(-1); will redirect the user back to the page before they went into the create component. */}
+            //Instead we want to redirect the user to the home page. So we take the history object and use the push method.
+            history.push('/');
         })
 
+        
 
-        //We going to make a fetch request using the fetch API. We then need to add in a second argument, this is where we tack on the data. But also define the type of request we're sending, the method if you like.
-        //A headers prop that is so we can see the content type that is being sent. 
-        //Body is the actual data we're sending with this request. And that data is the blog obj.
-
-        //First we have to turn the objet in to a JSON string. 
-        // "JSON.stringify()" the JSON objects method stringify and we pass in the object we want to turn into a JSON string.
-
-         //The fetch function is async and it returns a promise we can tack on a .then method
-
-
-        //When we're using JSON server we dont have to give it an id property because later, when we make a POST request JSON's server will automatically add a unique ID for us. 
     }
 
     return (
@@ -78,13 +74,4 @@ const Create = () => {
  
 export default Create;
 
-
-
-//Controlled inputs are basically a way in react of setting up input field in forms. So that we can track their value.
-
-//If we for example if we had a text input field, a user can type into it, and we can store that value of what they typed in some kind of state.
-
-//We can also make it so that if the state changes that in turn updates the value we see in the input field. We are keeping the inpur field and out state in sync with each other.
-
-
-//We would also like to add a loading state when we add the blog. and it says in the button somthing like loading. 
+//The useHistory hook allows us to go back an fowards through the history much like the back and forth buttons on the browsers.
