@@ -3,6 +3,7 @@ import Home from './Home'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import Create from './Create';
 import BlogDetails from './BlogDetails';
+import NotFound from './NotFound';
 
 
 function App() {
@@ -33,6 +34,10 @@ function App() {
             {/* To make a route parameter, a changeable part, because it can't be hardcoded an id. Because the id is going to change. For this we use  a "/(something)/:(soemthing)" */}
             <Route path = "/blogs/:id">
                 <BlogDetails></BlogDetails>
+            </Route>
+            <Route path = "*">
+              {/* What path= '*' means is catch any other route.*/}
+                <NotFound/>
             </Route>
           </Switch>     
         </div>
